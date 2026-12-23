@@ -6,7 +6,7 @@
 RUBY_V = File.read('./.ruby-version').chomp
 Vagrant.configure('2') do |config|
   config.vm.box = 'bento/debian-13'
-  config.vm.network 'forwarded_port', guest: 3000, host: 3001, host_ip: 'localhost'
+  config.vm.network 'forwarded_port', guest: 3000, host: 3000, host_ip: 'localhost', auto_correct: true
   # change to 'virtualbox' if you use it in place of vmware
   config.vm.provider 'vmware_desktop' do |vb|
     vb.memory = '2048'
