@@ -4,8 +4,8 @@
   "dependencies": {
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.23",
-    "bulma": "^1.0.4",
-    "sass": "^1.102.0"
+    "bulma": "https://github.com/jgthms/bulma",
+    "sass": "^2.3.0"
   },
   "scripts": {
     "build:css": "./node_modules/sass/sass.js ./app/assets/stylesheets/application.scss ./app/assets/builds/application.css --no-source-map --load-path=node_modules"
