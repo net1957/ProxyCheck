@@ -20,7 +20,7 @@ module Forms
     def optimize
       opts = { output: { beautify: false }, mangle: true, harmony: true }
       @result = ProxyPacRb::ProxyPacCompressor.new(options: opts).compress(script)
-    rescue StandardError, Uglifier::Error => e
+    rescue StandardError, Terser::Error => e
       errors.add(:name, "Script invalid: #{e.message}")
     end
 
@@ -29,12 +29,15 @@ module Forms
     # @return [ProxyPacRb::ProxyPacxxx]
     # memoize it
     def script
-      @script ||= Parser.new.call(name:)
+      @script ||= JsParser.new.call(name:)
     end
 
     # validate the script
     def script_valid?
-      errors.add(:name, script.message) unless script.valid
+      return true if parser.valid?
+
+      msg = parser.type == :null ? 'URL or script is not valid' : parser.message
+      errors.add(:name, msg)
     end
 
     def proxies_fixed?

@@ -32,12 +32,15 @@ module Forms
     # @return [ProxyPacRb::ProxyPacFile]
     # memoize it
     def parser
-      @parser ||= Parser.new.call(name:, ip:)
+      @parser ||= JsParser.new.call(name:, ip:)
     end
 
     # validate the script
     def script_valid?
-      errors.add(:name, parser.message) unless parser.valid
+      return true if parser.valid?
+
+      msg = parser.type == :null ? 'URL or script is not valid' : parser.message
+      errors.add(:name, msg)
     end
 
     # validate that ip is a valid IPV4 address
