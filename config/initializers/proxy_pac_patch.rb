@@ -4,7 +4,7 @@
 module ProxyPacPatch
   def initialize(*)
     super
-    @loaders.delete_if { |x| x.is_a?(ProxyPacRb::ProxyPacFileLoader)}
+    @loaders.delete_if { |e| e.is_a?(ProxyPacRb::ProxyPacFileLoader)}
   end
 end
 
