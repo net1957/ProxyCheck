@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 # parse a script
-class Parser
+class JsParser
   # @return [ProxyPacRb::ProxyPacxxx]
   # use name accessor (script or script url)
   # use ip accessor as string
   def call(name:, ip: nil)
     env = ip.blank? ? ProxyPacRb::Environment.new : ProxyPacRb::Environment.new(client_ip: ip)
-    ProxyPacParser.new(environment: env)
-                  .parse(name)
+    ProxyPacRb::Parser.new(environment: env).parse(name)
   end
 end
