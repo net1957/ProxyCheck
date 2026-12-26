@@ -10,13 +10,14 @@ gem 'json', '>= 2.10.2'
 # for proxy
 gem 'mini_racer', '~>0.20'
 
-gem 'proxy_pac_rb', github: 'net1957/proxy_pac_rb', branch: 'miniracer'
+#gem 'proxy_pac_rb', github: 'net1957/proxy_pac_rb', branch: 'miniracer'
+gem 'proxy_pac_rb', github: 'feduxorg/proxy_pac_rb'
 
 # for forms
 gem 'simple_form', '~>5.0'
 
 # to access configuration
-gem 'hashie', '~>5.0'
+gem 'hashie', '~>6.0'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem 'rails', '~>8.1.3'
