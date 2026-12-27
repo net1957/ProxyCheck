@@ -18,7 +18,7 @@ module Forms
     # Set @return to compressed script
     # @return [String] compressed script
     def optimize
-      opts = { output: { beautify: false }, mangle: true, harmony: true }
+      opts = { output: { beautify: false }, mangle: true }
       @result = ProxyPacRb::ProxyPacCompressor.new(options: opts).compress(script)
     rescue StandardError, Terser::Error => e
       errors.add(:name, "Script invalid: #{e.message}")
@@ -34,9 +34,9 @@ module Forms
 
     # validate the script
     def script_valid?
-      return true if parser.valid?
+      return true if script.valid?
 
-      msg = parser.type == :null ? 'URL or script is not valid' : parser.message
+      msg = script.type == :null ? 'URL or script is not valid' : script.message
       errors.add(:name, msg)
     end
 
