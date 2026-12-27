@@ -10,7 +10,7 @@ gem 'json', '>= 2.10.2'
 # for proxy
 gem 'mini_racer', '~>0.20'
 
-#gem 'proxy_pac_rb', github: 'net1957/proxy_pac_rb', branch: 'miniracer'
+# gem 'proxy_pac_rb', github: 'net1957/proxy_pac_rb', branch: 'miniracer'
 gem 'proxy_pac_rb', github: 'feduxorg/proxy_pac_rb'
 
 # for forms
