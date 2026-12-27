@@ -9,14 +9,14 @@ Vagrant.configure('2') do |config|
   config.vm.network 'forwarded_port', guest: 3000, host: 3000, host_ip: 'localhost', auto_correct: true
   # change to 'virtualbox' if you use it in place of vmware
   config.vm.provider 'vmware_desktop' do |vb|
-    vb.memory = '2048'
+    vb.memory = '4096'
     vb.gui = false
   end
   config.vm.provision 'shell', inline: <<-SHELL
     # for nodejs repository
     # see https://github.com/nodesource/distributions#debian-and-ubuntu-based-distributions
     sudo apt-get install -y ca-certificates curl gnupg
-    NODE_MAJOR=24
+    NODE_MAJOR=26
     curl -fsSL https://deb.nodesource.com/setup_$NODE_MAJOR.x -o nodesource_setup.sh
     sudo -E bash nodesource_setup.sh
     # update the apt repositories
