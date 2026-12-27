@@ -43,5 +43,8 @@ module ProxyCheck
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # don't use yjit
+    config.yjit = false
   end
 end

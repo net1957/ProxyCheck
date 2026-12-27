@@ -23,11 +23,11 @@ Vagrant.configure('2') do |config|
     sudo apt-get update
     # update the system
     sudo apt-get -y dist-upgrade
-    # install ruby prerequisite
+    # install ruby prerequisites (rustc 1.85+ enables ZJIT when building Ruby)
     sudo apt-get install -y git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev \
                             libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev \
                             libcurl4-openssl-dev libffi-dev \
-                            nodejs
+                            nodejs rustc
     # install yarn
     npm install -g yarn@1.22.22
     # cleanup
