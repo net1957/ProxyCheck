@@ -36,6 +36,7 @@ Vagrant.configure('2') do |config|
   SHELL
 
   config.vm.provision :shell, privileged: false, inline: <<~SCRIPT
+    # install rbenv
     if [ ! -d ~/.rbenv ]; then
       git clone https://github.com/rbenv/rbenv.git ~/.rbenv
       echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
@@ -56,7 +57,8 @@ Vagrant.configure('2') do |config|
     rbenv global #{RUBY_V}
     gem update --system --no-doc
     rbenv rehash
-
+    
+    # install the gems and js modules in the application
     cd /vagrant
     # if [ ! -e /home/vagrant/.rbenv/shims/bundle ]; then
       gem update --system --no-doc

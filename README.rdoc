@@ -13,7 +13,7 @@ Proxy scripts are well described here: https://en.wikipedia.org/wiki/Proxy_auto-
 
 ProxyCheck is a Rails 8.1 application and all rails prerequisites applies.
 
-Node.js, Yarn, Git and Ruby 4.0 or higher should be installed on the system.
+Node.js, Yarn, Git and Ruby 4.1 or higher should be installed on the system.
 
 Clone this repository and install gems:
 
@@ -35,6 +35,7 @@ It should work on all nix systems, but not on windows due to the lack of support
 mini_racer gem.
 
 You can use Vagrant to test it. A Vagrantfile based on Debian 13 and Ruby 4.1.0 is provided.
+The vagrant file list all requested packages needed by the application. Rbenv is used to manage the rubies.
 
 ==CONFIGURATION
 
